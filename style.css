@@ -1,0 +1,1243 @@
+
+/* =====================================
+   SISTEMA LA SIEMBRA
+   Estilos generales
+===================================== */
+
+:root {
+    --verde-oscuro: #174D35;
+    --verde: #26734D;
+    --verde-claro: #EAF4ED;
+    --blanco: #FFFFFF;
+    --fondo: #F4F7F4;
+    --texto: #25352B;
+    --gris: #718078;
+    --borde: #DCE5DE;
+    --rojo: #C0392B;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+/* CONTENEDOR DEL LOGIN */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #DDEFE2,
+            transparent 40%
+        ),
+        var(--fondo);
+}
+
+/* IDENTIDAD DE LA EMPRESA */
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.brand-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 18px;
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.login-brand h1 {
+    color: var(--verde-oscuro);
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.login-brand p {
+    color: var(--gris);
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+/* TARJETA DE ACCESO */
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+
+    box-shadow:
+        0 12px 35px rgba(23, 77, 53, 0.08);
+}
+
+.login-card h2 {
+    font-size: 25px;
+    color: var(--verde-oscuro);
+    margin-bottom: 8px;
+}
+
+.login-description {
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* FORMULARIOS */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+
+    outline: none;
+    font-size: 14px;
+
+    transition: border 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--verde);
+
+    box-shadow:
+        0 0 0 3px rgba(38, 115, 77, 0.10);
+}
+
+/* BOTÓN */
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--verde);
+}
+
+/* MENSAJES */
+
+.message {
+    min-height: 20px;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    color: var(--rojo);
+}
+
+/* PIE DE PÁGINA */
+
+.login-footer {
+    margin-top: 25px;
+    text-align: center;
+
+    color: var(--gris);
+    font-size: 12px;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .login-card {
+        padding: 25px 20px;
+    }
+
+    .login-brand h1 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ==========================================
+   PANEL PRINCIPAL DEL SISTEMA
+========================================== */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    background: #F4F7F4;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    padding: 25px 18px;
+    background: #174D35;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    padding: 5px 10px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.sidebar-brand h2 {
+    font-size: 21px;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand p {
+    margin-top: 6px;
+    color: #D5E7DA;
+    font-size: 12px;
+}
+
+.sidebar-label {
+    margin: 25px 10px 12px;
+    color: #BBD5C4;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-button {
+    width: 100%;
+    padding: 12px 13px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #EAF4ED;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.menu-button:hover,
+.menu-button.active {
+    background: #26734D;
+    color: white;
+}
+
+.sidebar-user {
+    margin-top: auto;
+    padding: 18px 10px 5px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+}
+
+.sidebar-user strong {
+    display: block;
+    font-size: 13px;
+}
+
+.sidebar-user span {
+    display: block;
+    margin-top: 5px;
+    color: #D5E7DA;
+    font-size: 12px;
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 75px;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: white;
+    border-bottom: 1px solid #DCE5DE;
+}
+
+.topbar h2 {
+    color: #174D35;
+    font-size: 19px;
+}
+
+.topbar span {
+    color: #718078;
+    font-size: 13px;
+}
+
+.dashboard-content {
+    padding: 30px;
+}
+
+.welcome-section {
+    margin-bottom: 25px;
+}
+
+.welcome-section h1 {
+    color: #174D35;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.module-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid #DCE5DE;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.module-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(23,77,53,0.09);
+}
+
+.module-card h3 {
+    margin-bottom: 9px;
+    color: #174D35;
+    font-size: 16px;
+}
+
+.module-card p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.content-panel {
+    padding: 25px;
+    background: white;
+    border: 1px solid #DCE5DE;
+    border-radius: 12px;
+}
+
+.content-panel h2 {
+    color: #174D35;
+    margin-bottom: 12px;
+}
+
+.content-panel p {
+    color: #718078;
+    line-height: 1.6;
+}
+
+.module-notice {
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #EAF4ED;
+    color: #174D35;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.btn-logout {
+    margin-top: 15px;
+    width: 100%;
+    padding: 11px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 7px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.btn-logout:hover {
+    background: #26734D;
+}
+
+@media (max-width: 750px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar-user {
+        margin-top: 20px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        padding: 15px 20px;
+    }
+}
+
+
+
+/* Formulario de gestión de usuarios */
+
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #DCE5DE;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group select:focus {
+    border-color: #26734D;
+    box-shadow: 0 0 0 3px rgba(38, 115, 77, 0.10);
+}
+
+.accion-usuario {
+    padding: 7px 9px;
+    margin: 3px;
+    border: 1px solid #DCE5DE;
+    border-radius: 6px;
+    background: #EAF4ED;
+    color: #174D35;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.accion-usuario:hover {
+    background: #D5E7DA;
+}
+
+
+
+/* Acciones del catálogo de productos */
+
+.accion-producto {
+    padding: 7px 10px;
+    margin: 3px;
+    border: 1px solid #DCE5DE;
+    border-radius: 6px;
+    background: #EAF4ED;
+    color: #174D35;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.accion-producto:hover {
+    background: #D5E7DA;
+}
+
+
+
+
+/* ==========================================
+   ESTILOS DE ACCIONES DE INVENTARIO
+========================================== */
+
+.accion-producto {
+    padding: 7px 10px;
+    margin: 3px;
+    border: 1px solid #DCE5DE;
+    border-radius: 6px;
+    background: #EAF4ED;
+    color: #174D35;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.accion-producto:hover {
+    background: #D5E7DA;
+}
+
+#formMovimiento {
+    max-width: 650px;
+}
+
+#formMovimiento .form-group {
+    margin-bottom: 20px;
+}
+
+#formMovimiento input,
+#formMovimiento select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #DCE5DE;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#formMovimiento input:focus,
+#formMovimiento select:focus {
+    outline: none;
+    border-color: #26734D;
+    box-shadow: 0 0 0 3px rgba(38, 115, 77, 0.10);
+}
+
+
+
+
+/* ==========================================
+   DISEÑO DEL CATÁLOGO DE CONSULTA
+========================================== */
+
+.content-panel {
+    background: #FFFFFF;
+    border: 1px solid #DCE5DE;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.content-panel h2 {
+    color: #174D35;
+    margin-bottom: 15px;
+}
+
+.content-panel p {
+    color: #64748B;
+    margin-bottom: 15px;
+}
+
+#tablaConsultaProductos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#tablaConsultaProductos th {
+    background: #EAF4ED;
+    color: #174D35;
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #DCE5DE;
+}
+
+#tablaConsultaProductos td {
+    padding: 14px;
+    border-bottom: 1px solid #DCE5DE;
+    color: #334155;
+}
+
+#tablaConsultaProductos tr:hover {
+    background: #F5F9F6;
+}
+
+#buscarProductoConsulta {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DCE5DE;
+    border-radius: 8px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+#buscarProductoConsulta:focus {
+    outline: none;
+    border-color: #26734D;
+    box-shadow: 0 0 0 3px rgba(38, 115, 77, 0.10);
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+
+
+
+/* ==========================================
+   TABLA PROFESIONAL DEL CATÁLOGO
+========================================== */
+
+#tablaConsultaProductos {
+    width: 100% !important;
+    min-width: 850px;
+    border-collapse: collapse !important;
+    border: 1px solid #C8D9CE !important;
+    margin-top: 18px;
+    background: #FFFFFF;
+}
+
+/* Encabezados */
+#tablaConsultaProductos th {
+    background: #E2F0E6 !important;
+    color: #174D35 !important;
+    font-weight: 700;
+    text-align: center !important;
+    padding: 16px 14px !important;
+    border: 1px solid #C8D9CE !important;
+    white-space: nowrap;
+}
+
+/* Celdas */
+#tablaConsultaProductos td {
+    padding: 16px 14px !important;
+    text-align: center !important;
+    color: #334155 !important;
+    border: 1px solid #C8D9CE !important;
+    background: #FFFFFF;
+}
+
+/* Filas alternadas */
+#tablaConsultaProductos tr:nth-child(even) td {
+    background: #F5F9F6 !important;
+}
+
+/* Efecto al pasar el cursor */
+#tablaConsultaProductos tr:hover td {
+    background: #EAF4ED !important;
+}
+
+/* Contenedor de la tabla */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #C8D9CE;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+
+/* Panel del catálogo */
+.content-panel {
+    background: #FFFFFF;
+    border: 1px solid #D3E1D7;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(23, 77, 53, 0.06);
+}
+
+
+
+
+/* ==========================================
+   DISEÑO PROFESIONAL DEL MÓDULO DE VENTAS
+========================================== */
+
+/* Tarjetas principales */
+#dashboardContent .panel {
+    background: #FFFFFF;
+    border: 1px solid #D3E1D7;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(23, 77, 53, 0.06);
+    overflow: hidden;
+}
+
+/* Títulos de las tarjetas */
+#dashboardContent .panel h2 {
+    color: #174D35;
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+#dashboardContent .panel p {
+    color: #64748B;
+    margin-bottom: 18px;
+}
+
+/* Contenedores de las tablas */
+#dashboardContent .tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #C8D9CE;
+    border-radius: 9px;
+    margin: 18px 0;
+}
+
+/* Tablas */
+#dashboardContent .tabla-contenedor table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+/* Encabezados */
+#dashboardContent .tabla-contenedor th {
+    background: #E2F0E6;
+    color: #174D35;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #C8D9CE;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Celdas */
+#dashboardContent .tabla-contenedor td {
+    padding: 14px;
+    text-align: center;
+    color: #334155;
+    border: 1px solid #DCE5DE;
+}
+
+/* Filas alternadas */
+#dashboardContent .tabla-contenedor tbody tr:nth-child(even) {
+    background: #F5F9F6;
+}
+
+/* Efecto al pasar el cursor */
+#dashboardContent .tabla-contenedor tbody tr:hover {
+    background: #EAF4ED;
+}
+
+/* Campos del módulo */
+#dashboardContent .panel input,
+#dashboardContent .panel select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #C8D9CE;
+    border-radius: 8px;
+    background: #FFFFFF;
+    font-size: 14px;
+}
+
+#dashboardContent .panel input:focus,
+#dashboardContent .panel select:focus {
+    outline: none;
+    border-color: #26734D;
+    box-shadow: 0 0 0 3px rgba(38, 115, 77, 0.10);
+}
+
+/* Cantidad de productos */
+#dashboardContent .panel input[type="number"] {
+    max-width: 100px;
+    text-align: center;
+}
+
+/* Botones de las tablas */
+#dashboardContent .accion-producto {
+    padding: 9px 16px;
+    border: 1px solid #26734D;
+    border-radius: 7px;
+    background: #EAF4ED;
+    color: #174D35;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#dashboardContent .accion-producto:hover {
+    background: #D5E7DA;
+}
+
+/* Método de pago */
+#dashboardContent .panel .form-group {
+    margin: 20px 0;
+}
+
+#dashboardContent .panel .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #174D35;
+    font-weight: 600;
+}
+
+/* Total de la venta */
+#totalVenta {
+    background: #EAF4ED;
+    border: 1px solid #C8D9CE;
+    border-radius: 9px;
+    padding: 18px;
+    margin-top: 18px;
+    color: #174D35;
+    text-align: right;
+    font-size: 22px;
+}
+
+/* Botón confirmar venta */
+#dashboardContent .panel .btn-primary {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #174D35;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#dashboardContent .panel .btn-primary:hover {
+    background: #26734D;
+}
+
+/* Mensajes */
+#mensajeVenta {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   DISEÑO DE LOS MÉTODOS DE PAGO
+========================================== */
+
+.payment-information {
+    background: #F5F9F6;
+    border: 1px solid #C8D9CE;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.payment-information h3 {
+    color: #174D35;
+    margin-bottom: 10px;
+}
+
+.payment-information p {
+    color: #64748B;
+    margin-bottom: 18px;
+}
+
+.payment-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #EAF4ED;
+    border: 1px solid #C8D9CE;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 15px 0;
+    color: #174D35;
+    font-size: 17px;
+}
+
+.payment-result span {
+    font-weight: 700;
+}
+
+
+
+/* ==========================================
+   DISEÑO DE LOS MÉTODOS DE PAGO
+========================================== */
+
+.payment-information {
+    background: #F5F9F6;
+    border: 1px solid #C8D9CE;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.payment-information h3 {
+    color: #174D35;
+    margin-bottom: 10px;
+}
+
+.payment-information p {
+    color: #64748B;
+    margin-bottom: 18px;
+}
+
+.payment-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #EAF4ED;
+    border: 1px solid #C8D9CE;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 15px 0;
+    color: #174D35;
+    font-size: 17px;
+}
+
+.payment-result span {
+    font-weight: 700;
+}
+
+
+/* BOTONES DE ACCIONES DE CATEGORÍAS */
+
+.btn-accion-categoria {
+    background-color: #e8f3ec;
+    color: #194f38;
+    border: 1px solid #d5e7dc;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    width: auto;
+    min-width: auto;
+}
+
+.btn-accion-categoria:hover {
+    background-color: #d5e9dc;
+}
+
+
+
+/* ============================================
+   TABLAS - INDICADORES GENERALES DEL GERENTE
+============================================ */
+
+.panel-indicadores table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5cb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.panel-indicadores table thead th {
+    background-color: #174f35;
+    color: #ffffff;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid #174f35;
+}
+
+.panel-indicadores table tbody td {
+    padding: 14px 15px;
+    border: 1px solid #d5ded7;
+    color: #34443a;
+}
+
+.panel-indicadores table tbody tr:nth-child(even) {
+    background-color: #f0f6f1;
+}
+
+.panel-indicadores table tbody tr:hover {
+    background-color: #e1eee4;
+    transition: background-color 0.2s ease;
+}
+
+/* Títulos de las tablas */
+
+.panel-indicadores h3 {
+    color: #174f35;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+
+
+
+/* ============================================
+   DASHBOARD DE REPORTES GENERALES
+============================================ */
+
+.reportes-graficos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.reporte-grafico {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+
+
+
+/* Distribución del gráfico y su resumen */
+.reporte-grafico {
+    display: flex;
+    flex-direction: column;
+}
+
+.reporte-grafico > canvas,
+.reporte-grafico > .resumen-grafico {
+    display: block;
+}
+
+.reporte-grafico > canvas {
+    width: 100% !important;
+    height: 220px !important;
+}
+
+/* Gráfico y resumen en dos columnas */
+.reporte-grafico:has(.resumen-grafico) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    align-items: start;
+    column-gap: 14px;
+}
+
+.reporte-grafico:has(.resumen-grafico) .reporte-grafico-cabecera,
+.reporte-grafico:has(.resumen-grafico) .filtro-reporte {
+    grid-column: 1 / -1;
+}
+
+.reporte-grafico:has(.resumen-grafico) canvas {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .reporte-grafico:has(.resumen-grafico) {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+.reporte-grafico-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.reporte-grafico-cabecera h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.btn-filtro-reporte {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn-filtro-reporte:hover {
+    background: #e5e7eb;
+}
+
+.filtro-reporte {
+    display: none;
+    padding: 12px;
+    margin-bottom: 14px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.reporte-grafico canvas {
+    width: 100% !important;
+    height: 220px !important;
+    max-height: 220px;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+    .reportes-graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ============================================
+   RESÚMENES NUMÉRICOS AL COSTADO DE LOS GRÁFICOS
+============================================ */
+
+.reporte-grafico canvas {
+    flex: 1;
+    min-width: 0;
+}
+
+.resumen-grafico {
+    width: 190px;
+    min-width: 160px;
+    padding: 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow-y: auto;
+    max-height: 220px;
+}
+
+.resumen-grafico h4 {
+    font-size: 13px;
+    margin: 0 0 10px;
+    color: #374151;
+}
+
+.resumen-grafico-datos p {
+    font-size: 12px;
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #4b5563;
+}
+
+.resumen-grafico-datos strong {
+    color: #111827;
+}
+
+@media (max-width: 768px) {
+    .resumen-grafico {
+        width: 100%;
+        max-height: 180px;
+    }
+}
+
+
+
+
+
+/* =========================================
+   TABLA - RESUMEN GENERAL
+========================================= */
+
+.reportes-resumen-tabla {
+    width: 100%;
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+.tabla-resumen-general {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #dce8df;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* Encabezados */
+
+.tabla-resumen-general thead th {
+    background: #18563d;
+    color: #ffffff;
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tabla-resumen-general thead th:last-child {
+    text-align: right;
+}
+
+/* Filas */
+
+.tabla-resumen-general tbody td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e5eee8;
+    font-size: 14px;
+    color: #37483d;
+}
+
+.tabla-resumen-general tbody tr:nth-child(even) {
+    background: #f1f7f3;
+}
+
+.tabla-resumen-general tbody tr:hover {
+    background: #e3f1e7;
+}
+
+.tabla-resumen-general tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-resumen-general tbody td:last-child {
+    text-align: right;
+}
+
+/* Valores */
+
+.valor-resumen {
+    display: inline-block;
+    background: #e2f1e7;
+    color: #18563d;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.valor-resumen.destacado {
+    background: #18563d;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 600px) {
+    .tabla-resumen-general thead th,
+    .tabla-resumen-general tbody td {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+}
+
+

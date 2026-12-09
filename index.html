@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Sistema web de ventas e inventario de Agronegocios La Siembra">
+
+    <title>La Siembra | Sistema de Gestión</title>
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="app">
+
+        <!-- PANTALLA DE INICIO DE SESIÓN -->
+        <section class="login-container">
+
+            <div class="login-brand">
+
+                <div class="brand-icon">
+                    LS
+                </div>
+
+                <h1>LA SIEMBRA</h1>
+
+                <p>Sistema de ventas e inventario</p>
+
+            </div>
+
+            <div class="login-card">
+
+                <h2>Bienvenido</h2>
+
+                <p class="login-description">
+                    Ingresa tus credenciales para acceder al sistema.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="usuario">
+                            Usuario
+                        </label>
+
+                        <input
+                            type="text"
+                            id="usuario"
+                            name="usuario"
+                            placeholder="Ingresa tu usuario"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Ingresa tu contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <p id="loginMessage" class="message" role="alert"></p>
+
+                    <button type="submit" class="btn-primary">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <p class="login-footer">
+                    Agronegocios La Siembra · Chepén 2026
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Archivo JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
